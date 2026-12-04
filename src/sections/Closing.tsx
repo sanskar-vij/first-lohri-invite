@@ -3,7 +3,6 @@ import garland from "../assets/garland.webp";
 import night from "../assets/night.webp";
 import bornfireVideo from "../assets/bornfire.webm";
 import {
-  BonfireFlames,
   css,
   Embers,
   Lantern,
@@ -102,8 +101,8 @@ export function Closing({
     window.clearTimeout(transitionTimer.current);
     requestAnimationFrame(() => {
       setFireTransition(true);
-      switchTimer.current = window.setTimeout(() => setEditing(false), 380);
-      transitionTimer.current = window.setTimeout(() => setFireTransition(false), 1350);
+      switchTimer.current = window.setTimeout(() => setEditing(false), 540);
+      transitionTimer.current = window.setTimeout(() => setFireTransition(false), 1650);
     });
   };
 
@@ -411,14 +410,16 @@ export function Closing({
                 </>
               )}
 
-              {/* Blazing Lohri fire sweep transition inside the RSVP pavilion */}
+              {/* Single centered roaring flame sweep (flames only, no logs) during RSVP transition */}
               {fireTransition && (
                 <div key={rsvpBurst} className="rsvp-fire-curtain" aria-hidden>
                   <div className="rsvp-fire-wash" />
-                  <BonfireFlames roaring className="rsvp-fire-blaze rsvp-fire-blaze-l bonfire-surge" />
-                  <BonfireFlames roaring className="rsvp-fire-blaze rsvp-fire-blaze-c bonfire-surge" />
-                  <BonfireFlames roaring className="rsvp-fire-blaze rsvp-fire-blaze-r bonfire-surge" />
-                  <Embers count={24} seed={rsvpBurst + 41} style={{ left: "6%", width: "88%", bottom: "0%", height: "95%" }} />
+                  <div className="rsvp-real-blaze">
+                    <div className="rsvp-flames-crop">
+                      <LoopVideo src={bornfireVideo} className="rsvp-real-fire-video" />
+                    </div>
+                  </div>
+                  <Embers count={22} seed={rsvpBurst + 41} style={{ left: "15%", width: "70%", bottom: "0%", height: "95%" }} />
                 </div>
               )}
             </div>

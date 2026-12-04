@@ -2035,35 +2035,62 @@ body {
   overflow: hidden;
   border-radius: inherit;
   pointer-events: none;
-  animation: fire-curtain-life 1.32s ease-out forwards;
+  animation: fire-curtain-life 1.65s ease-out forwards;
 }
 
 .rsvp-fire-wash {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 50% 85%, rgba(255, 235, 120, 0.96), rgba(255, 125, 15, 0.88) 45%, rgba(195, 35, 0, 0.55) 78%, transparent 100%);
+  background: radial-gradient(circle at 50% 90%, rgba(255, 225, 110, 0.92), rgba(255, 118, 12, 0.85) 48%, rgba(180, 28, 0, 0.45) 82%, transparent 100%);
   mix-blend-mode: screen;
-  animation: fire-wash-rise 1.32s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
+  animation: fire-wash-rise 1.65s cubic-bezier(0.22, 0.85, 0.3, 1) forwards;
 }
 
-.rsvp-fire-blaze {
-  bottom: -6% !important;
-  height: 112% !important;
+.rsvp-real-blaze {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4%;
+  width: 72%;
+  height: 108%;
+  margin: 0 auto;
+  pointer-events: none;
+  animation: real-fire-sweep 1.65s cubic-bezier(0.2, 0.85, 0.28, 1) forwards;
 }
 
-.rsvp-fire-blaze-l {
-  left: -4% !important;
-  width: 52% !important;
+.rsvp-flames-crop {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(to top, transparent 0%, #000 22%, #000 94%, transparent 100%);
 }
 
-.rsvp-fire-blaze-c {
-  left: 20% !important;
-  width: 60% !important;
+.rsvp-real-fire-video {
+  position: absolute;
+  left: 0;
+  top: 0;
+  display: block;
+  width: 100%;
+  height: 175%;
+  object-fit: contain;
+  object-position: 50% 0%;
+  filter: saturate(1.26) brightness(1.16) drop-shadow(0 0 3cqw rgba(255, 130, 20, 0.9));
 }
 
-.rsvp-fire-blaze-r {
-  left: 52% !important;
-  width: 52% !important;
+@keyframes real-fire-sweep {
+  0% {
+    transform: translateY(64%) scale(0.84, 0.72);
+  }
+
+  34% {
+    transform: translateY(2%) scale(1.08, 1.12);
+  }
+
+  100% {
+    transform: translateY(-24%) scale(1.04, 1.06);
+  }
 }
 
 @keyframes fire-curtain-life {
@@ -2071,12 +2098,12 @@ body {
     opacity: 0;
   }
 
-  18% {
+  16% {
     opacity: 1;
   }
 
-  58% {
-    opacity: 0.98;
+  54% {
+    opacity: 1;
   }
 
   100% {
@@ -2089,12 +2116,12 @@ body {
     transform: translateY(72%) scaleY(0.45);
   }
 
-  38% {
-    transform: translateY(-4%) scaleY(1.18);
+  36% {
+    transform: translateY(-6%) scaleY(1.18);
   }
 
   100% {
-    transform: translateY(-42%) scaleY(1.05);
+    transform: translateY(-44%) scaleY(1.05);
   }
 }
 
