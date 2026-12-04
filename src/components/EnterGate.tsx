@@ -16,7 +16,7 @@ export function EnterGate({ onEnter }: { onEnter: () => void }) {
     setBurst((b) => b + 1);
     playFireWhoosh();
     onEnter();
-    window.setTimeout(() => setOpening(true), 3000);
+    window.setTimeout(() => setOpening(true), 2000);
   };
 
   return (

@@ -104,7 +104,6 @@ export function Text3D({
           x: 50,
           textAnchor: "middle" as const,
           fontSize: l.size,
-          ...(l.len != null && !l.parts ? { textLength: l.len, lengthAdjust: "spacingAndGlyphs" as const } : {}),
           className: "f-display",
           strokeLinejoin: "round" as const,
         };

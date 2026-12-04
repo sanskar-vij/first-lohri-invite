@@ -95,7 +95,7 @@ export default function App() {
     startBackgroundSong();
     setEntered(true);
     setOpened(true);
-    window.setTimeout(() => setGateMounted(false), 5000);
+    window.setTimeout(() => setGateMounted(false), 3950);
   }, []);
 
   const goTo = useCallback(

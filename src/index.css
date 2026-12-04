@@ -1873,16 +1873,60 @@ body {
     linear-gradient(180deg, #120e3a 0%, #1d1254 24%, #271066 52%, #1d0c4c 80%, #100824 100%);
 }
 
+.closing-happy {
+  overflow: visible;
+  text-align: center;
+}
+
+.closing-happy .happy {
+  width: 68%;
+  margin: 0 auto;
+}
+
+.rsvp-mandala-halo {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: calc(66 * var(--u, 1cqw));
+  height: calc(66 * var(--u, 1cqw));
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  animation: mandala-spin 42s linear infinite;
+}
+
+@keyframes mandala-spin {
+  from {
+    transform: translate(-50%, -50%) rotate(0deg);
+  }
+
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+.closing-bonfire-wrap {
+  z-index: 3;
+}
+
+.closing-bonfire-video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .closing-hero-sub {
-  margin: calc(0.6 * var(--u, 1cqw)) auto 0;
-  width: max-content;
-  padding: calc(0.45 * var(--u, 1cqw)) calc(2.6 * var(--u, 1cqw));
+  display: inline-block;
+  margin: calc(0.55 * var(--u, 1cqw)) auto 0;
+  max-width: 92%;
+  padding: calc(0.45 * var(--u, 1cqw)) calc(2.4 * var(--u, 1cqw));
   border-radius: 999px;
-  border: 0.24cqw solid rgba(255, 217, 138, 0.5);
-  background: rgba(24, 12, 62, 0.84);
-  font-size: calc(2.7 * var(--u, 1cqw));
+  border: 0.24cqw solid rgba(255, 217, 138, 0.56);
+  background: rgba(28, 10, 56, 0.88);
+  font-size: calc(2.45 * var(--u, 1cqw));
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
   color: #ffe39b;
   text-shadow: 0 0.2cqw 0.6cqw rgba(0, 0, 0, 0.8);
 }
@@ -1891,19 +1935,81 @@ body {
   z-index: 6;
 }
 
-.rsvp-panel {
+.rsvp-pavilion-shell {
+  position: relative;
+}
+
+.pavilion-crown-svg {
+  display: block;
+  width: 78%;
+  height: auto;
+  margin: 0 auto -0.25cqw;
+  filter: drop-shadow(0 -0.4cqw 1.4cqw rgba(255, 195, 75, 0.35));
+}
+
+.rsvp-panel.rsvp-pavilion {
   position: relative;
   overflow: hidden;
-  padding: calc(3 * var(--u, 1cqw)) calc(3.4 * var(--u, 1cqw)) calc(3.2 * var(--u, 1cqw));
-  border-radius: calc(4.8 * var(--u, 1cqw));
-  border: 0.4cqw solid rgba(255, 215, 125, 0.72);
+  padding: calc(2.4 * var(--u, 1cqw)) calc(4.2 * var(--u, 1cqw)) calc(2.6 * var(--u, 1cqw));
+  border-radius: calc(2.4 * var(--u, 1cqw)) calc(2.4 * var(--u, 1cqw)) calc(4.2 * var(--u, 1cqw)) calc(4.2 * var(--u, 1cqw));
+  border: 0.4cqw solid rgba(255, 215, 125, 0.78);
   background:
-    radial-gradient(95% 65% at 50% 0%, rgba(128, 44, 152, 0.52), transparent 65%),
-    linear-gradient(168deg, rgba(66, 26, 114, 0.94) 0%, rgba(34, 16, 76, 0.97) 58%, rgba(22, 10, 54, 0.98) 100%);
+    radial-gradient(95% 55% at 50% 0%, rgba(165, 52, 135, 0.46), transparent 62%),
+    linear-gradient(168deg, rgba(74, 20, 76, 0.96) 0%, rgba(38, 13, 74, 0.97) 58%, rgba(21, 7, 50, 0.98) 100%);
   box-shadow:
-    0 2.2cqw 5cqw rgba(6, 2, 22, 0.78),
-    inset 0 0.35cqw 0 rgba(255, 240, 195, 0.28),
-    0 0 3.6cqw rgba(255, 175, 65, 0.2);
+    0 2cqw 4.8cqw rgba(6, 2, 22, 0.8),
+    inset 0 0.35cqw 0 rgba(255, 240, 195, 0.32),
+    0 0 3.8cqw rgba(255, 175, 65, 0.22);
+}
+
+.pavilion-pillar {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(2.2 * var(--u, 1cqw));
+  background: linear-gradient(90deg, #8b4c09 0%, #ffd56b 38%, #fff3bd 55%, #d68e1e 80%, #7a3e05 100%);
+  box-shadow: inset 0 0 0.4cqw rgba(255, 255, 255, 0.5);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.pavilion-pillar-l {
+  left: 0;
+  border-right: 0.16cqw solid rgba(255, 232, 165, 0.55);
+}
+
+.pavilion-pillar-r {
+  right: 0;
+  border-left: 0.16cqw solid rgba(255, 232, 165, 0.55);
+}
+
+.rsvp-cal-pill {
+  text-decoration: none;
+  transition: transform 0.16s, border-color 0.2s, background 0.2s;
+}
+
+.rsvp-cal-pill:hover {
+  border-color: rgba(255, 230, 155, 0.85);
+  background: rgba(255, 200, 85, 0.25);
+  transform: translateY(-0.15cqw);
+}
+
+.rsvp-sent-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: calc(1.4 * var(--u, 1cqw));
+  margin-top: calc(2.2 * var(--u, 1cqw));
+}
+
+.rsvp-sent-actions .rsvp-edit-btn {
+  margin-top: 0;
+}
+
+.rsvp-cal-btn {
+  text-decoration: none;
+  background: linear-gradient(180deg, rgba(255, 206, 92, 0.26), rgba(220, 128, 22, 0.22));
+  color: #fff2be;
 }
 
 .rsvp-panel.fire-morph {
@@ -2075,8 +2181,8 @@ body {
 .rsvp-panel::before {
   content: "";
   position: absolute;
-  inset: calc(1 * var(--u, 1cqw));
-  border-radius: calc(3.8 * var(--u, 1cqw));
+  inset: calc(1 * var(--u, 1cqw)) calc(3.1 * var(--u, 1cqw));
+  border-radius: calc(2.6 * var(--u, 1cqw));
   border: 0.22cqw solid rgba(255, 220, 145, 0.28);
   pointer-events: none;
 }
@@ -2091,10 +2197,11 @@ body {
 }
 
 .rsvp-kicker {
-  font-size: calc(2.7 * var(--u, 1cqw));
+  font-size: calc(2.3 * var(--u, 1cqw));
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.1em;
   color: #ffd978;
+  white-space: nowrap;
 }
 
 .rsvp-status-badge {
@@ -2126,13 +2233,17 @@ body {
 }
 
 .rsvp-opt-btn {
-  padding: calc(1.8 * var(--u, 1cqw)) calc(0.8 * var(--u, 1cqw));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: calc(1.7 * var(--u, 1cqw)) calc(0.7 * var(--u, 1cqw));
   border-radius: calc(2.6 * var(--u, 1cqw));
   border: 0.26cqw solid rgba(255, 218, 130, 0.35);
   background: linear-gradient(180deg, rgba(64, 46, 128, 0.85), rgba(38, 25, 88, 0.92));
   color: #f4eeff;
-  font-size: calc(3.15 * var(--u, 1cqw));
+  font-size: calc(2.85 * var(--u, 1cqw));
   font-weight: 700;
+  line-height: 1.15;
   text-align: center;
   box-shadow: 0 0.5cqw 0 rgba(16, 8, 42, 0.85);
   transition: transform 0.14s, background 0.2s, color 0.2s, border-color 0.2s;
@@ -2227,9 +2338,9 @@ body {
 
 .closing-fire-hit {
   left: 31%;
-  top: 70%;
+  top: 72%;
   width: 38%;
-  height: 19%;
+  height: 18%;
   z-index: 4;
   border: 0;
   background: transparent;
@@ -2271,6 +2382,7 @@ body {
 .pill-toggle {
   padding: 0 0.6cqw 0 4cqw;
   gap: 2.4cqw;
+  white-space: nowrap;
   cursor: pointer;
   transition: filter 0.2s;
 }
@@ -3240,17 +3352,33 @@ body {
   bottom: 1.6% !important;
 }
 
-/* Section 04 · Closing Hero & Royal Inline RSVP fit */
+/* Section 04 · Closing Hero & Royal Palace RSVP Pavilion fit */
 .phone .closing-happy {
-  top: 7.2% !important;
-  left: calc(50% - 31 * var(--u)) !important;
-  width: calc(62 * var(--u)) !important;
+  top: 11.4% !important;
+  left: 0 !important;
+  width: 100% !important;
+}
+
+.phone .closing-happy .happy {
+  width: calc(54 * var(--u));
+  margin: 0 auto;
 }
 
 .phone .closing-rsvp-wrap {
-  left: 6% !important;
-  top: 29.2% !important;
-  width: 88% !important;
+  left: 5.5% !important;
+  top: 31% !important;
+  width: 89% !important;
+}
+
+.phone .rsvp-panel.rsvp-pavilion {
+  padding: calc(2.1 * var(--u)) calc(3.6 * var(--u)) calc(2.3 * var(--u));
+}
+
+.phone .closing-bonfire-wrap {
+  top: auto !important;
+  bottom: 10.8% !important;
+  left: calc(50% - 11.5 * var(--u)) !important;
+  width: calc(23 * var(--u)) !important;
 }
 
 .phone .pill {
@@ -3300,30 +3428,18 @@ body {
 .phone .closing-night {
   top: auto !important;
   bottom: 0 !important;
-  max-height: 58%;
+  max-height: 46%;
   object-fit: cover;
   object-position: center bottom;
 }
 
 .phone .closing-glow {
-  top: 70% !important;
-}
-
-.phone .sec-closing .bonfire-flames {
-  top: 71.5% !important;
-  left: 34% !important;
-  width: 32% !important;
-  height: 16.5% !important;
-}
-
-.phone .closing-fire-hit {
-  top: 71% !important;
-  height: 18% !important;
+  top: 72.5% !important;
 }
 
 .phone .closing-spark {
-  top: 80.5% !important;
-  width: calc(9 * var(--u)) !important;
+  top: 82% !important;
+  width: calc(8.5 * var(--u)) !important;
 }
 
 .phone .closing-copy {
