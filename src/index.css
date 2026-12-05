@@ -290,6 +290,7 @@ body {
   overflow-y: auto;
   scrollbar-width: none;
   overscroll-behavior: contain;
+  touch-action: pan-y;
   -webkit-overflow-scrolling: touch;
 }
 
@@ -298,23 +299,7 @@ body {
 }
 
 .scroller-open {
-  scroll-snap-type: y proximity;
-}
-
-.celebration-pages {
-  animation: unfold-in 0.75s cubic-bezier(0.2, 0.8, 0.2, 1) both;
-}
-
-@keyframes unfold-in {
-  from {
-    opacity: 0;
-    transform: translateY(4cqh);
-  }
-
-  to {
-    opacity: 1;
-    transform: none;
-  }
+  scroll-snap-type: y mandatory;
 }
 
 .scroller::-webkit-scrollbar {
@@ -3161,9 +3146,10 @@ body {
 
 .phone .sec {
   aspect-ratio: auto;
-  height: 100cqh;
-  min-height: 540px;
+  height: 100%;
+  min-height: 0;
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 
 .phone .hint {

@@ -101,6 +101,8 @@ export function scrollToY(el: HTMLElement, to: number, duration = 1300) {
   }
   const from = el.scrollTop;
   const start = performance.now();
+  const prevSnap = el.style.scrollSnapType;
+  el.style.scrollSnapType = "none";
   let raf = 0;
   let done = false;
   const ease = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
@@ -108,6 +110,7 @@ export function scrollToY(el: HTMLElement, to: number, duration = 1300) {
     if (done) return;
     done = true;
     cancelAnimationFrame(raf);
+    el.style.scrollSnapType = prevSnap;
     el.removeEventListener("wheel", stop);
     el.removeEventListener("touchstart", stop);
     cancelScroll = null;

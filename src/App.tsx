@@ -223,11 +223,11 @@ export default function App() {
         <div className={`scroller ${opened ? "scroller-open" : "scroller-locked"}`} ref={scrollerRef}>
           <Intro onOpen={onOpen} onNext={() => goTo(1)} />
           {opened && (
-            <div className="celebration-pages">
+            <>
               <Story onNext={() => goTo(2)} />
               <Details onNext={() => goTo(3)} />
               <Closing rsvp={rsvp} onAttend={onAttend} onSubmit={onSubmit} update={updateGuests} />
-            </div>
+            </>
           )}
         </div>
         {gateMounted && <EnterGate onEnter={onEnterGate} />}
