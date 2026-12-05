@@ -244,7 +244,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.04, rootMargin: "0px 0px -2% 0px" },
+      { threshold: 0.01, rootMargin: "220px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();
@@ -500,13 +500,15 @@ export function LoopVideo({
       (entries) => {
         for (const entry of entries) {
           if (entry.isIntersecting) {
-            void el.play().catch(() => { });
+            requestAnimationFrame(() => {
+              void el.play().catch(() => { });
+            });
           } else {
             el.pause();
           }
         }
       },
-      { rootMargin: "120px 0px" },
+      { rootMargin: "320px 0px" },
     );
     io.observe(el);
     return () => io.disconnect();

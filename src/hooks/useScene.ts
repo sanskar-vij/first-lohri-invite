@@ -26,6 +26,9 @@ export function useScene(
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const secs = Array.from(root.querySelectorAll<HTMLElement>("[data-sec]"));
     const lastSp = secs.map(() => Number.NaN);
+    let vh = sc?.clientHeight || 0;
+    let tops = secs.map((s) => s.offsetTop);
+    let heights = secs.map((s) => s.offsetHeight);
 
     if (mode === "showcase") {
       secs.forEach((s) => s.style.setProperty("--sp", "0"));
@@ -34,20 +37,28 @@ export function useScene(
 
     let raf = 0;
     let lastActive = -1;
+    let activeTimer = 0;
+
+    const measure = () => {
+      if (!sc) return;
+      vh = sc.clientHeight;
+      tops = secs.map((s) => s.offsetTop);
+      heights = secs.map((s) => s.offsetHeight);
+    };
 
     const syncScroll = () => {
       raf = 0;
       if (!sc) return;
-      const vh = sc.clientHeight;
+      if (!vh) measure();
       const st = sc.scrollTop;
       let best = 0;
       for (let i = 0; i < secs.length; i++) {
         const s = secs[i];
-        const top = s.offsetTop - st;
+        const top = tops[i] - st;
         if (top <= vh * 0.5) best = i;
         if (reduce) continue;
-        const sp = clamp((top + s.offsetHeight / 2 - vh / 2) / vh, -1.6, 1.6);
-        if (!(Math.abs(sp - lastSp[i]) < 0.002)) {
+        const sp = clamp((top + heights[i] / 2 - vh / 2) / vh, -1.6, 1.6);
+        if (!(Math.abs(sp - lastSp[i]) < 0.004)) {
           lastSp[i] = sp;
           s.style.setProperty("--sp", sp.toFixed(3));
         }
@@ -57,7 +68,8 @@ export function useScene(
         for (let i = 0; i < secs.length; i++) {
           secs[i].dataset.vis = Math.abs(i - best) <= 1 ? "on" : "off";
         }
-        onActive(best);
+        window.clearTimeout(activeTimer);
+        activeTimer = window.setTimeout(() => onActive(best), 120);
       }
     };
 
@@ -65,14 +77,21 @@ export function useScene(
       if (!raf) raf = requestAnimationFrame(syncScroll);
     };
 
+    const onResize = () => {
+      measure();
+      onScroll();
+    };
+
+    measure();
     syncScroll();
     sc?.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll, { passive: true });
+    window.addEventListener("resize", onResize, { passive: true });
 
     return () => {
       if (raf) cancelAnimationFrame(raf);
+      window.clearTimeout(activeTimer);
       sc?.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("resize", onResize);
     };
   }, [rootRef, scrollerRef, onActive, mode, refreshKey]);
 }

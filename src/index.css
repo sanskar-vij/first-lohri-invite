@@ -74,18 +74,20 @@ body {
   overflow: hidden;
   contain: strict;
   pointer-events: none;
+  background: radial-gradient(75% 75% at 50% 45%, #231968 0%, #140d3a 60%, #0b0720 100%);
+  transition: background 0.6s ease;
 }
 
-.stage-bg-img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  max-width: none;
-  object-fit: cover;
-  object-position: center;
-  transform: translateZ(0) scale(1.06);
-  filter: blur(10px) brightness(0.45) saturate(1.16);
+.stage-bg[data-active="1"] {
+  background: radial-gradient(75% 75% at 50% 45%, #3b175c 0%, #1d0e3c 60%, #0b0720 100%);
+}
+
+.stage-bg[data-active="2"] {
+  background: radial-gradient(75% 75% at 50% 45%, #2a1866 0%, #180f42 60%, #0b0720 100%);
+}
+
+.stage-bg[data-active="3"] {
+  background: radial-gradient(75% 75% at 50% 45%, #321258 0%, #180936 60%, #0b0720 100%);
 }
 
 .stage-bg-vignette {
@@ -300,6 +302,7 @@ body {
 
 .scroller-open {
   scroll-snap-type: y mandatory;
+  scroll-behavior: smooth;
 }
 
 .scroller::-webkit-scrollbar {
@@ -475,6 +478,7 @@ body {
   transform: translate3d(calc(var(--mx) * var(--d, 0) * 1px),
       calc(var(--my) * var(--d, 0) * 1px + var(--sp) * var(--s, 0) * 1cqw),
       0);
+  will-change: transform;
 }
 
 /* true Z depth inside a .tilt3d context */
@@ -778,26 +782,24 @@ body {
 /* scroll reveal */
 .rv {
   opacity: 0;
-  transform: perspective(220cqw) translateY(7cqw) rotateX(-38deg);
-  transform-origin: 50% 100%;
+  transform: translate3d(0, 2.2cqw, 0);
   transition:
-    opacity 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) var(--dl, 0ms),
-    transform 1s cubic-bezier(0.2, 0.8, 0.2, 1) var(--dl, 0ms);
+    opacity 0.55s cubic-bezier(0.22, 0.8, 0.25, 1) var(--dl, 0ms),
+    transform 0.58s cubic-bezier(0.22, 0.8, 0.25, 1) var(--dl, 0ms);
 }
 
 .rv[data-fx="pop"] {
-  transform: scale(0.6);
+  transform: scale(0.92);
   transform-origin: 50% 50%;
-  transition-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1), cubic-bezier(0.3, 1.6, 0.4, 1);
 }
 
 .rv[data-fx="rise"] {
-  transform: translateY(5cqw);
+  transform: translate3d(0, 2.6cqw, 0);
 }
 
 .rv[data-fx="flip"] {
-  transform: perspective(220cqw) rotateX(80deg);
-  transform-origin: 50% 0%;
+  transform: translate3d(0, 2.4cqw, 0) scale(0.96);
+  transform-origin: 50% 35%;
 }
 
 .rv.in {
@@ -1047,7 +1049,7 @@ body {
 }
 
 .plaque-spin {
-  animation: plaque-spin 1.3s cubic-bezier(0.5, 0, 0.2, 1) both;
+  animation: plaque-spin 1.25s linear both;
 }
 
 @keyframes plaque-spin {
@@ -1055,8 +1057,28 @@ body {
     transform: perspective(170cqw) rotateY(0deg) scale(1);
   }
 
-  55% {
-    transform: perspective(170cqw) rotateY(200deg) scale(1.1);
+  22% {
+    transform: perspective(170cqw) rotateY(180deg) scale(1.08);
+  }
+
+  46% {
+    transform: perspective(170cqw) rotateY(372deg) scale(1.04);
+  }
+
+  60% {
+    transform: perspective(170cqw) rotateY(350deg) scale(1.01);
+  }
+
+  73% {
+    transform: perspective(170cqw) rotateY(366deg) scale(1);
+  }
+
+  85% {
+    transform: perspective(170cqw) rotateY(356.5deg) scale(1);
+  }
+
+  94% {
+    transform: perspective(170cqw) rotateY(361.8deg) scale(1);
   }
 
   100% {
@@ -1070,6 +1092,11 @@ body {
   width: 100%;
   height: 100%;
   overflow: visible;
+}
+
+.plaque-back-face {
+  transform: translateZ(-3.8cqw) rotateY(180deg);
+  backface-visibility: hidden;
 }
 
 .plaque-shadow {
@@ -1087,6 +1114,11 @@ body {
   justify-content: center;
   text-align: center;
   transform: translateZ(5cqw);
+  backface-visibility: hidden;
+}
+
+.plaque-text-back {
+  transform: translateZ(-5.2cqw) rotateY(180deg);
 }
 
 .plaque-text span {
@@ -1356,6 +1388,137 @@ body {
   transform-origin: 50% 94%;
 }
 
+.dance-clap {
+  animation: dance-clap 1.07s ease-in-out var(--dl, 0s) infinite;
+}
+
+.dance-sway {
+  animation: dance-sway 1.43s ease-in-out var(--dl, 0s) infinite;
+}
+
+.dance-jump {
+  animation: dance-jump 1.29s cubic-bezier(0.35, 0.05, 0.45, 0.95) var(--dl, 0s) infinite;
+}
+
+.dance-pump {
+  animation: dance-pump 1.61s ease-in-out var(--dl, 0s) infinite;
+}
+
+.dance-twirl {
+  animation: dance-twirl 1.78s ease-in-out var(--dl, 0s) infinite;
+}
+
+.dance-fist {
+  animation: dance-fist 1.19s ease-in-out var(--dl, 0s) infinite;
+}
+
+.dance-step {
+  animation: dance-step 1.53s ease-in-out var(--dl, 0s) infinite;
+}
+
+@keyframes dance-clap {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+  20% {
+    transform: translateY(-0.9cqw) rotate(1.8deg) scale(0.985, 1.02);
+  }
+  42% {
+    transform: translateY(0.2cqw) rotate(-0.8deg) scale(1.02, 0.98);
+  }
+  68% {
+    transform: translateY(-1.2cqw) rotate(2.4deg) scale(0.98, 1.025);
+  }
+}
+
+@keyframes dance-sway {
+  0%,
+  100% {
+    transform: translateX(-0.7cqw) rotate(-2.4deg);
+  }
+  35% {
+    transform: translateY(-0.7cqw) translateX(0.2cqw) rotate(0.6deg);
+  }
+  65% {
+    transform: translateX(0.9cqw) rotate(2.8deg);
+  }
+}
+
+@keyframes dance-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1.01, 0.985);
+  }
+  28% {
+    transform: translateY(-2.1cqw) rotate(-1.6deg) scale(0.98, 1.03);
+  }
+  54% {
+    transform: translateY(-0.3cqw) rotate(1.4deg) scale(1.01, 0.99);
+  }
+  76% {
+    transform: translateY(-1.5cqw) rotate(2.1deg) scale(0.985, 1.02);
+  }
+}
+
+@keyframes dance-pump {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.2deg) scale(1);
+  }
+  32% {
+    transform: translateY(-1.4cqw) rotate(2.2deg) scale(1.02, 1.03);
+  }
+  64% {
+    transform: translateY(0.3cqw) rotate(-2.4deg) scale(0.99, 0.975);
+  }
+}
+
+@keyframes dance-twirl {
+  0%,
+  100% {
+    transform: perspective(85cqw) rotateY(0deg) translateY(0);
+  }
+  30% {
+    transform: perspective(85cqw) rotateY(-12deg) translateY(-1.1cqw) rotate(-1.8deg);
+  }
+  62% {
+    transform: perspective(85cqw) rotateY(13deg) translateY(-0.6cqw) rotate(2.1deg);
+  }
+}
+
+@keyframes dance-fist {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+  18% {
+    transform: translateY(-1.7cqw) rotate(-2.8deg) scale(1.01, 1.03);
+  }
+  45% {
+    transform: translateY(0.4cqw) rotate(1.1deg) scale(1.02, 0.975);
+  }
+  72% {
+    transform: translateY(-1.3cqw) rotate(-1.8deg) scale(0.99, 1.02);
+  }
+}
+
+@keyframes dance-step {
+  0%,
+  100% {
+    transform: translate3d(-0.6cqw, 0, 0) rotate(-1.8deg);
+  }
+  26% {
+    transform: translate3d(0, -1cqw, 0) rotate(0.4deg) scaleY(1.02);
+  }
+  52% {
+    transform: translate3d(0.8cqw, 0.2cqw, 0) rotate(2.2deg);
+  }
+  78% {
+    transform: translate3d(0.1cqw, -1.2cqw, 0) rotate(-0.8deg) scaleY(1.02);
+  }
+}
+
 /* separate bonfire in front of cheering crowd */
 .story-bonfire {
   z-index: 2;
@@ -1413,9 +1576,56 @@ body {
   height: auto;
 }
 
-.dancer-bhangra-l,
+.dancer-bhangra-l {
+  transform-origin: 50% 92%;
+  animation: bhangra-groove-l 1.34s ease-in-out -0.2s infinite;
+}
+
 .dancer-bhangra-r {
   transform-origin: 50% 92%;
+  animation: bhangra-groove-r 1.57s ease-in-out -0.71s infinite;
+}
+
+@keyframes bhangra-groove-l {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg) scale(1, 1);
+  }
+
+  20% {
+    transform: translateY(-1.8cqw) rotate(-2.8deg) scale(0.98, 1.03);
+  }
+
+  42% {
+    transform: translateY(0.5cqw) rotate(1.2deg) scale(1.025, 0.97);
+  }
+
+  64% {
+    transform: translateY(-1.3cqw) rotate(2.4deg) scale(0.99, 1.02);
+  }
+
+  84% {
+    transform: translateY(0.2cqw) rotate(-1deg) scale(1.01, 0.985);
+  }
+}
+
+@keyframes bhangra-groove-r {
+  0%,
+  100% {
+    transform: perspective(95cqw) rotateY(0deg) translateY(0) scale(1, 1);
+  }
+
+  24% {
+    transform: perspective(95cqw) rotateY(-10deg) translateY(-1.9cqw) rotate(2.8deg) scale(0.985, 1.03);
+  }
+
+  52% {
+    transform: perspective(95cqw) rotateY(3deg) translateY(0.3cqw) rotate(-1.1deg) scale(1.02, 0.98);
+  }
+
+  76% {
+    transform: perspective(95cqw) rotateY(11deg) translateY(-1.4cqw) rotate(-2.6deg) scale(0.985, 1.025);
+  }
 }
 
 .dancer-wave {
@@ -3149,7 +3359,6 @@ body {
   height: 100%;
   min-height: 0;
   scroll-snap-align: start;
-  scroll-snap-stop: always;
 }
 
 .phone .hint {

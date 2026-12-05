@@ -1,16 +1,16 @@
 import { useRef, useState } from "react";
 import courtyard from "../assets/courtyard.webp";
-import crowd1 from "../assets/crowd-1.webm";
-import crowd2 from "../assets/crowd-2.webm";
-import crowd3 from "../assets/crowd-3.webm";
-import crowd4 from "../assets/crowd-4.webm";
-import crowd5 from "../assets/crowd-5.webm";
-import crowd6 from "../assets/crowd-6.webm";
-import crowd7 from "../assets/crowd-7.webm";
+import crowd1 from "../assets/crowd-1.webp";
+import crowd2 from "../assets/crowd-2.webp";
+import crowd3 from "../assets/crowd-3.webp";
+import crowd4 from "../assets/crowd-4.webp";
+import crowd5 from "../assets/crowd-5.webp";
+import crowd6 from "../assets/crowd-6.webp";
+import crowd7 from "../assets/crowd-7.webp";
 import bornfireVideo from "../assets/bornfire.webm";
 import baby from "../assets/baby.webp";
-import dancerMan from "../assets/dancer-man.webm";
-import dancerWoman from "../assets/dancer-woman.webm";
+import dancerMan from "../assets/dancer-man.webp";
+import dancerWoman from "../assets/dancer-woman.webp";
 import { BuntingString, css, Embers, LoopVideo, Petals, Reveal, SparkBurst, Stars } from "../components/Decor";
 import { Text3D } from "../components/Text3D";
 import { playDholBeat, playFireWhoosh, playSoftPop } from "../utils/sound";
@@ -24,16 +24,17 @@ type CrowdMember = {
   wU: number;
   depth: number;
   delay: string;
+  dance: string;
 };
 
 const CROWD_MEMBERS: CrowdMember[] = [
-  { id: "c1", src: crowd1, alt: "Woman in blue suit clapping and dancing", left: "-2%", bottom: "1%", wU: 19.5, depth: 2, delay: "0s" },
-  { id: "c2", src: crowd2, alt: "Smiling man in yellow kurta celebrating", left: "11%", bottom: "6%", wU: 16.5, depth: 1, delay: "-0.3s" },
-  { id: "c3", src: crowd3, alt: "Blue-turban man cheering beside woman in magenta suit", left: "17%", bottom: "0%", wU: 30, depth: 3, delay: "-0.7s" },
-  { id: "c4", src: crowd4, alt: "Man in yellow turban cheering happily behind bonfire", left: "39%", bottom: "8%", wU: 21.5, depth: 1, delay: "-1.1s" },
-  { id: "c5", src: crowd5, alt: "Green-turban man cheering beside woman in purple suit", left: "52%", bottom: "0%", wU: 27.5, depth: 3, delay: "-0.5s" },
-  { id: "c6", src: crowd6, alt: "Maroon-turban man pumping fist in celebration", left: "70%", bottom: "4%", wU: 20, depth: 2, delay: "-0.9s" },
-  { id: "c7", src: crowd7, alt: "Green-turban man clapping along", left: "84%", bottom: "1%", wU: 18, depth: 2, delay: "-0.2s" },
+  { id: "c1", src: crowd1, alt: "Woman in blue suit clapping and dancing", left: "-2%", bottom: "1%", wU: 19.5, depth: 2, delay: "0s", dance: "dance-clap" },
+  { id: "c2", src: crowd2, alt: "Smiling man in yellow kurta celebrating", left: "11%", bottom: "6%", wU: 16.5, depth: 1, delay: "-0.47s", dance: "dance-sway" },
+  { id: "c3", src: crowd3, alt: "Blue-turban man cheering beside woman in magenta suit", left: "17%", bottom: "0%", wU: 30, depth: 3, delay: "-0.91s", dance: "dance-jump" },
+  { id: "c4", src: crowd4, alt: "Man in yellow turban cheering happily behind bonfire", left: "39%", bottom: "8%", wU: 21.5, depth: 1, delay: "-1.33s", dance: "dance-pump" },
+  { id: "c5", src: crowd5, alt: "Green-turban man cheering beside woman in purple suit", left: "52%", bottom: "0%", wU: 27.5, depth: 3, delay: "-0.62s", dance: "dance-twirl" },
+  { id: "c6", src: crowd6, alt: "Maroon-turban man pumping fist in celebration", left: "70%", bottom: "4%", wU: 20, depth: 2, delay: "-1.08s", dance: "dance-fist" },
+  { id: "c7", src: crowd7, alt: "Green-turban man clapping along", left: "84%", bottom: "1%", wU: 18, depth: 2, delay: "-0.29s", dance: "dance-step" },
 ];
 
 export function Story({ onNext }: { onNext: () => void }) {
@@ -107,12 +108,13 @@ export function Story({ onNext }: { onNext: () => void }) {
           >
             <button
               type="button"
-              className="dancer-btn crowd-cheer"
+              className={`dancer-btn crowd-cheer ${m.dance}`}
+              style={css({ "--dl": m.delay })}
               onClick={() => onCrowdMemberTap(m.id)}
               aria-label={`Tap to cheer with ${m.alt}`}
               title="Tap to cheer"
             >
-              <LoopVideo src={m.src} label={m.alt} />
+              <img src={m.src} alt={m.alt} decoding="async" draggable={false} />
               <SparkBurst trigger={crowdTap[m.id] ?? 0} />
             </button>
           </div>
@@ -199,7 +201,7 @@ export function Story({ onNext }: { onNext: () => void }) {
           title="Tap to beat the dhol"
         >
           {dholTap && <span className="dhol-wave dancer-wave" aria-hidden />}
-          <LoopVideo src={dancerMan} label="Punjabi man playing dhol and dancing bhangra" />
+          <img src={dancerMan} alt="Punjabi man playing dhol and dancing bhangra" decoding="async" draggable={false} />
           <SparkBurst trigger={manBurst} />
         </button>
       </div>
@@ -212,7 +214,7 @@ export function Story({ onNext }: { onNext: () => void }) {
           aria-label="Tap bhangra dancer to cheer"
           title="Tap to dance & cheer"
         >
-          <LoopVideo src={dancerWoman} label="Punjabi woman dancing bhangra in green suit and orange dupatta" />
+          <img src={dancerWoman} alt="Punjabi woman dancing bhangra in green suit and orange dupatta" decoding="async" draggable={false} />
           <SparkBurst trigger={womanTap} />
         </button>
       </div>

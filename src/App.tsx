@@ -8,12 +8,6 @@ import { EnterGate } from "./components/EnterGate";
 import { DEFAULT_RSVP, type Attend, type Rsvp } from "./types";
 import { pauseAudioForHiddenTab, setSoundEnabled, startBackgroundSong, stopBackgroundSong, subscribeSongState } from "./utils/sound";
 import { Stars } from "./components/Decor";
-import terraceBg from "./assets/terrace.webp";
-import courtyardBg from "./assets/courtyard.webp";
-import gardenBg from "./assets/garden.webp";
-import nightBg from "./assets/night.webp";
-
-const PAGE_BACKDROPS = [terraceBg, courtyardBg, gardenBg, nightBg];
 
 const STORAGE_KEY = "lohri-rsvp-v1";
 
@@ -158,8 +152,7 @@ export default function App() {
 
   return (
     <div className="stage">
-      <div className="stage-bg" aria-hidden>
-        <img src={PAGE_BACKDROPS[active] ?? terraceBg} alt="" className="stage-bg-img" draggable={false} />
+      <div className="stage-bg" data-active={active} aria-hidden>
         <div className="stage-bg-vignette" />
         <Stars count={10} seed={83} style={{ top: 0, height: "62%" }} />
       </div>

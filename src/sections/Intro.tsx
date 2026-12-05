@@ -103,6 +103,24 @@ function Plaque({ spin, onSpin }: { spin: boolean; onSpin: () => void }) {
         <svg className="plaque-layer plaque-shadow" viewBox="0 0 300 300" aria-hidden>
           <path d={PLAQUE} fill="#120838" />
         </svg>
+        {/* Ornate pearl-and-gold reverse face so mid-spin never shows a blank slab */}
+        <svg className="plaque-layer plaque-back-face" viewBox="0 0 300 300" aria-hidden>
+          <path d={PLAQUE} fill="#d7a84b" />
+          <path d={PLAQUE} fill="#f8f2fa" transform="translate(150 150) scale(0.925) translate(-150 -150)" />
+          <path
+            d={PLAQUE}
+            fill="none"
+            stroke="#d7a84b"
+            strokeWidth="2.4"
+            transform="translate(150 150) scale(0.855) translate(-150 -150)"
+          />
+        </svg>
+        <div className="plaque-text plaque-text-back" aria-hidden>
+          <span style={{ fontSize: "calc(11.2 * var(--pl-s, 1) * var(--u, 1cqw))" }}>Our</span>
+          <span style={{ fontSize: "calc(11.2 * var(--pl-s, 1) * var(--u, 1cqw))" }}>Little One’s</span>
+          <span style={{ fontSize: "calc(15.4 * var(--pl-s, 1) * var(--u, 1cqw))" }}>1st Lohri</span>
+          <span style={{ fontSize: "calc(12 * var(--pl-s, 1) * var(--u, 1cqw))" }}>Celebration</span>
+        </div>
         {[6, 5, 4, 3, 2, 1].map((i) => (
           <svg
             key={i}
@@ -177,6 +195,7 @@ export function Intro({ onOpen, onNext }: { onOpen: () => void; onNext?: () => v
   const surgeTimer = useRef(0);
   const fuelTimer = useRef(0);
   const tossTimer = useRef(0);
+  const spinTimer = useRef(0);
   const nextId = useRef(1);
 
   useEffect(() => {
@@ -184,14 +203,20 @@ export function Intro({ onOpen, onNext }: { onOpen: () => void; onNext?: () => v
       window.clearTimeout(surgeTimer.current);
       window.clearTimeout(fuelTimer.current);
       window.clearTimeout(tossTimer.current);
+      window.clearTimeout(spinTimer.current);
     };
   }, []);
 
   const triggerSpin = () => {
     playSoftPop();
     setSpin(false);
-    requestAnimationFrame(() => setSpin(true));
-    window.setTimeout(() => setSpin(false), 1400);
+    window.clearTimeout(spinTimer.current);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        setSpin(true);
+        spinTimer.current = window.setTimeout(() => setSpin(false), 1300);
+      });
+    });
   };
 
   const boostFire = () => {
